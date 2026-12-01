@@ -1,0 +1,11 @@
+{
+  "name": "acme-shop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Acme's small shop front: one page with a greeting and the product list.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
