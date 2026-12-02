@@ -34,3 +34,22 @@ test('the home page declares the palette once, on :root in the head style', () =
   for (const [prop, hex] of Object.entries(palette)) assert.match(root, new RegExp(`${prop}:\\s*${hex}\\s*;`));
   assert.doesNotMatch(css.replace(/:root\s*\{[^}]*\}/, ''), /#|rgb|hsl/);
 });
+
+test('the home page lists each product as a card with its name and price, cheapest first', () => {
+  const html = homePage();
+  const items = [...html.matchAll(/<li>(.*?)<\/li>/g)].map((m) => m[1]);
+  assert.deepEqual(items, listProducts().map((p) => `<span>${p.name}</span><span>$${p.price}</span>`));
+});
+
+test('the home page style sets a centred column with the price on the right in the accent colour', () => {
+  const css = styleOf(homePage());
+  const body = rule(css, 'body');
+  assert.match(body, /font-family:\s*system-ui/);
+  assert.match(body, /max-width:\s*40rem/);
+  assert.match(body, /margin:\s*0 auto/);
+  assert.match(body, /background:\s*var\(--page-bg\)/);
+  assert.match(body, /color:\s*var\(--text\)/);
+  assert.match(rule(css, 'li'), /display:\s*flex/);
+  assert.match(rule(css, 'li'), /justify-content:\s*space-between/);
+  assert.match(rule(css, 'li span:last-child'), /color:\s*var\(--accent\)/);
+});
