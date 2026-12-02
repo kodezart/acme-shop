@@ -6,5 +6,6 @@ export function homePage() {
   const items = listProducts()
     .map((p) => `<li>${p.name} - $${p.price}</li>`)
     .join('');
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Acme</title></head><body><h1>${greeting()}</h1><ul>${items}</ul></body></html>`;
+  const styles = `:root { --page-bg: #FBF4E8; --card-bg: #FFFFFF; --text: #2A1F14; --accent: #B8321A; }`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Acme</title><style>${styles}</style></head><body><h1>${greeting()}</h1><ul>${items}</ul></body></html>`;
 }
