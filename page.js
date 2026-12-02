@@ -11,5 +11,5 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; ba
 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 li { display: flex; justify-content: space-between; background: var(--card-bg); border: 1px solid var(--accent); padding: 1rem; }
 li span:last-child { color: var(--accent); }`;
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Acme</title><style>${styles}</style></head><body><h1>${greeting()}</h1><ul>${items}</ul></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Acme</title><style>${styles}</style></head><body><h1>${greeting()}</h1><ul role="list">${items}</ul></body></html>`;
 }

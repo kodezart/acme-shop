@@ -64,3 +64,7 @@ test('the cards are flat and sharp-edged', () => {
   assert.match(rule(css, 'ul'), /gap:\s*1rem/);
   assert.doesNotMatch(css, /border-radius|box-shadow|text-shadow|gradient|url\(/);
 });
+
+test('the product list declares role="list" so Safari still exposes it as a list', () => {
+  assert.match(homePage(), /<ul[^>]*\srole="list"[\s>]/);
+});
