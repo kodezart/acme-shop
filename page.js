@@ -8,8 +8,8 @@ export function homePage() {
     .join('');
   const styles = `:root { --page-bg: #FBF4E8; --card-bg: #FFFFFF; --text: #2A1F14; --accent: #B8321A; }
 body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--page-bg); color: var(--text); max-width: 40rem; margin: 0 auto; padding: 1rem; }
-ul { list-style: none; margin: 0; padding: 0; }
-li { display: flex; justify-content: space-between; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+li { display: flex; justify-content: space-between; background: var(--card-bg); border: 1px solid var(--accent); padding: 1rem; }
 li span:last-child { color: var(--accent); }`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Acme</title><style>${styles}</style></head><body><h1>${greeting()}</h1><ul>${items}</ul></body></html>`;
 }

@@ -53,3 +53,14 @@ test('the home page style sets a centred column with the price on the right in t
   assert.match(rule(css, 'li'), /justify-content:\s*space-between/);
   assert.match(rule(css, 'li span:last-child'), /color:\s*var\(--accent\)/);
 });
+
+test('the cards are flat and sharp-edged', () => {
+  const css = styleOf(homePage());
+  const li = rule(css, 'li');
+  assert.match(li, /background:\s*var\(--card-bg\)/);
+  assert.match(li, /border:\s*1px solid var\(--accent\)/);
+  assert.match(li, /padding:\s*1rem/);
+  assert.match(rule(css, 'ul'), /display:\s*grid/);
+  assert.match(rule(css, 'ul'), /gap:\s*1rem/);
+  assert.doesNotMatch(css, /border-radius|box-shadow|text-shadow|gradient|url\(/);
+});
